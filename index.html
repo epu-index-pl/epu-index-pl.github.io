@@ -25,7 +25,20 @@ header.hero{padding:4.5rem 0 3rem}header.top{padding-bottom:1rem}header.top h1{m
 .kicker{color:var(--muted);margin:0 0 1rem}
 .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:14ch}
 .lead{max-width:40rem;font-size:1.15rem;margin:1.5rem 0}
-h2.ov{margin-bottom:1rem}.logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.25rem;height:2.25rem;border:0px dashed var(--muted);border-radius:6px;color:var(--muted);font:600 .6rem/1 system-ui,sans-serif}.logo.lg{width:6rem;height:6rem;font-size:.8rem;margin-bottom:1.25rem}nav strong{display:inline-flex;align-items:center;gap:.6rem}.chart{margin:1.5rem 0}.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+h2.ov{margin-bottom:1rem}.logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.25rem;height:2.25rem;border:0px dashed var(--muted);border-radius:6px;color:var(--muted);font:600 .6rem/1 system-ui,sans-serif}.logo.lg{width:6rem;height:6rem;font-size:.8rem;margin-bottom:1.25rem}nav strong{display:inline-flex;align-items:center;gap:.6rem}
+.chart {
+    width: 100%;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+.chart iframe {
+    display: block;
+    width: 100%;
+    height: clamp(400px, 65vw, 700px);
+    border: 0;
+}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 1rem}
