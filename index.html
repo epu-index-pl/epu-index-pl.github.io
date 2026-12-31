@@ -3,351 +3,1040 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <link rel="icon" href="assets/logo.png" sizes="any">
 <link rel="icon" href="assets/logo.png" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.png">
+
 <title>EPU Index.PL – Economic Policy Uncertainty · Poland</title>
+
 <style>
-:root{--bg:#fff;--surface:#fff;--ink:#16202e;--muted:#5a6573;--line:#d9d6ce;--accent:#b3202f;--accent-ink:#fff;color-scheme:light}
-*{box-sizing:border-box}
-html{font-size:15px;scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:1.25rem;align-items:center;overflow-x:auto;padding-top:.8rem;padding-bottom:.8rem;white-space:nowrap}
-nav strong{margin-right:auto}
-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-nav a:hover{color:var(--ink)}
-header.hero{padding:4.5rem 0 3rem}header.top{padding-bottom:1rem}header.top h1{max-width:22ch;font-size:clamp(1.75rem,4.8vw,3.1rem)}.authors{margin:0 0 1.25rem}.authors small{color:var(--muted)}ul.links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}ul.links a{font-weight:600}
-.kicker{color:var(--muted);margin:0 0 1rem}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:14ch}
-.lead{max-width:40rem;font-size:1.15rem;margin:1.5rem 0}
-h2.ov{margin-bottom:1rem}.logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.25rem;height:2.25rem;border:0px dashed var(--muted);border-radius:6px;color:var(--muted);font:600 .6rem/1 system-ui,sans-serif}.logo.lg{width:6rem;height:6rem;font-size:.8rem;margin-bottom:1.25rem}nav strong{display:inline-flex;align-items:center;gap:.6rem}
+:root {
+  --bg: #fff;
+  --surface: #fff;
+  --ink: #16202e;
+  --muted: #5a6573;
+  --line: #d9d6ce;
+  --accent: #b3202f;
+  --accent-ink: #fff;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  font-size: 15px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Main containers ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+nav .wrap {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  overflow-x: auto;
+  padding-top: .8rem;
+  padding-bottom: .8rem;
+  white-space: nowrap;
+}
+
+nav strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+nav a {
+  flex-shrink: 0;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .95rem;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Header ---------- */
+
+header.hero {
+  padding: 4.5rem 0 3rem;
+}
+
+header.top {
+  padding-bottom: 1rem;
+}
+
+header.top h1 {
+  max-width: 22ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(1.75rem, 4.8vw, 3.1rem);
+}
+
+.authors {
+  margin: 0 0 1.25rem;
+}
+
+.authors small {
+  color: var(--muted);
+}
+
+ul.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+
+ul.links a {
+  font-weight: 600;
+  display: inline-block;
+  background: #EF3A5D;
+  color: #fff;
+  text-decoration: none;
+  padding: .6rem 1.1rem;
+  border-radius: 10px;
+}
+
+ul.links a:hover {
+  background: #d62e50;
+}
+
+.kicker {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  max-width: 14ch;
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: 1.15rem;
+  margin: 1.5rem 0;
+  overflow-wrap: break-word;
+}
+
+h2.ov {
+  margin-bottom: 1rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0 dashed var(--muted);
+  border-radius: 6px;
+  color: var(--muted);
+  font: 600 .6rem/1 system-ui, sans-serif;
+}
+
+.logo.lg {
+  width: 6rem;
+  height: 6rem;
+  font-size: .8rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Chart iframe ---------- */
+
 .chart {
-    width: 100%;
-    margin: 1.5rem 0;
-    overflow: hidden;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.5rem 0;
 }
 
-/* .chart iframe {
-    display: block;
-    width: 100%;
-    height: clamp(400px, 65vw, 700px);
-    border: 0;
-} */
 .chart iframe {
-    display: block;
-    width: 100%;
-    height: 600px; /* Default height for desktop */
-    border: 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 560px;
+  border: 0;
 }
 
-/* Tablets */
-@media (max-width: 768px) {
-    .chart iframe {
-        height: 500px;
-    }
+/* ---------- Buttons ---------- */
+
+.btns {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
 }
 
-/* Mobile phones */
+.btn {
+  display: inline-block;
+  padding: .7rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Statistics ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 0 0 1rem;
+}
+
+.stats div {
+  min-width: 0;
+  background: var(--surface);
+  padding: 1.1rem;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.stats dd {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+/* ---------- Sections ---------- */
+
+section {
+  min-width: 0;
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+section > .wrap > h2 {
+  font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+  margin-bottom: .5rem;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 42rem;
+  margin: 0 0 2rem;
+  overflow-wrap: break-word;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.box {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.box h3 {
+  font-size: 1.05rem;
+  margin-bottom: .5rem;
+}
+
+.box p {
+  margin: .4rem 0;
+}
+
+.big {
+  font-family: Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+h3.sub {
+  font-size: 1.2rem;
+  margin: 2.25rem 0 .75rem;
+}
+
+ul {
+  padding-left: 1.2rem;
+  margin: .5rem 0;
+}
+
+li {
+  margin: .25rem 0;
+}
+
+ol.steps {
+  list-style: none;
+  counter-reset: s;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+ol.steps li {
+  counter-increment: s;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .8rem 1rem;
+}
+
+ol.steps li::before {
+  content: counter(s);
+  display: block;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.note {
+  border-left: 4px solid var(--accent);
+  padding: .25rem 1rem;
+  margin: 1.5rem 0;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+pre {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: .5rem 0;
+  font: .88rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ref {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-wrap: break-word;
+}
+
+.cite-meta {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 3rem;
+  color: var(--muted);
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.titlerow {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+
+.titlerow h1 {
+  min-width: 0;
+}
+
+.titlerow .logo.lg {
+  margin: 0;
+}
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+}
+
+/* ---------- Methodology flow ---------- */
+
+.flow {
+  margin: 1.25rem 0 .5rem;
+}
+
+.flow ol.steps {
+  margin-bottom: .75rem;
+}
+
+.flow ol.steps li {
+  animation: stepOn 10s infinite;
+  animation-delay: calc(var(--i)*2s);
+}
+
+.flow ol.steps li:nth-child(1) { --i: 0; }
+.flow ol.steps li:nth-child(2) { --i: 1; }
+.flow ol.steps li:nth-child(3) { --i: 2; }
+.flow ol.steps li:nth-child(4) { --i: 3; }
+.flow ol.steps li:nth-child(5) { --i: 4; }
+
+@keyframes stepOn {
+  0%, 18% {
+    border-color: #EF3A5D;
+    box-shadow: 0 0 0 3px rgba(239,58,93,.25);
+    transform: translateY(-3px);
+  }
+  22%, 100% {
+    border-color: var(--line);
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #EF3A5D;
+  transform-origin: left;
+  animation: fill 10s linear infinite;
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.flow-end {
+  color: var(--muted);
+  font-size: .95rem;
+  margin: .5rem 0 0;
+}
+
+.flow-end b {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow ol.steps li,
+  .bar i {
+    animation: none;
+  }
+}
+
+.dot {
+  color: #EF3A5D;
+  font-size: 1.9em;
+  line-height: 0;
+  font-weight: 900;
+  margin: 0 .02em;
+}
+
+/* ---------- Methodology rows ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: .75rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.row > h3 {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.row .body {
+  min-width: 0;
+}
+
+.row .body > *:first-child {
+  margin-top: 0;
+}
+
+.row .body > *:last-child {
+  margin-bottom: 0;
+}
+
+.num {
+  display: block;
+  color: #EF3A5D;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: .35rem;
+}
+
+h4.mini {
+  font-size: 1rem;
+  margin: 1.5rem 0 .75rem;
+}
+
+.toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .5rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.toc a {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--accent);
+}
+
+.toc span {
+  color: #EF3A5D;
+  font-weight: 700;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 820px) {
+  .chart iframe {
+    height: 520px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 0;
+  }
+
+  .num {
+    display: inline;
+    margin-right: .5rem;
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
 @media (max-width: 480px) {
-    .chart iframe {
-        height: 420px;
-    }
+  .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header.hero {
+    padding-top: 2.5rem;
+  }
+
+  .titlerow {
+    gap: .5rem;
+  }
+
+  .chart iframe {
+    height: 520px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart {
+    margin: 1.25rem 0;
+  }
+
+  footer .wrap {
+    flex-direction: column;
+  }
 }
-.btns{display:flex;gap:.75rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 1rem}
-.stats div{background:var(--surface);padding:1.1rem}
-.stats dt{color:var(--muted);font-size:.9rem}
-.stats dd{margin:0;font-family:Georgia,serif;font-size:1.7rem;font-weight:700}
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-section>.wrap>h2{font-size:clamp(1.55rem,3.5vw,2.2rem);margin-bottom:.5rem}
-.intro{color:var(--muted);max-width:42rem;margin:0 0 2rem}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.25rem}
-.box h3{font-size:1.05rem;margin-bottom:.5rem}
-.box p{margin:.4rem 0}
-.big{font-family:Georgia,serif;font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1}
-h3.sub{font-size:1.2rem;margin:2.25rem 0 .75rem}
-ul{padding-left:1.2rem;margin:.5rem 0}
-li{margin:.25rem 0}
-ol.steps{list-style:none;counter-reset:s;padding:0;margin:1rem 0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
-ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}
-ol.steps li::before{content:counter(s);display:block;color:var(--accent);font-family:Georgia,serif;font-weight:700;font-size:1.3rem}
-.note{border-left:4px solid var(--accent);padding:.25rem 1rem;margin:1.5rem 0;color:var(--muted)}
-.scroll{overflow-x:auto}
-pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;margin:.5rem 0;font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
-.ref{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem}
-.cite-meta{color:var(--muted);font-size:.95rem}
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.titlerow{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.25rem}.titlerow .logo.lg{margin:0}.foot-brand{display:flex;align-items:center;gap:.9rem}
-ul.links a{display:inline-block;background:#EF3A5D;color:#fff;text-decoration:none;padding:.6rem 1.1rem;border-radius:10px}ul.links a:hover{background:#d62e50}
-.flow{margin:1.25rem 0 .5rem}.flow ol.steps{margin-bottom:.75rem}.flow ol.steps li{animation:stepOn 10s infinite;animation-delay:calc(var(--i)*2s)}.flow ol.steps li:nth-child(1){--i:0}.flow ol.steps li:nth-child(2){--i:1}.flow ol.steps li:nth-child(3){--i:2}.flow ol.steps li:nth-child(4){--i:3}.flow ol.steps li:nth-child(5){--i:4}
-@keyframes stepOn{0%,18%{border-color:#EF3A5D;box-shadow:0 0 0 3px rgba(239,58,93,.25);transform:translateY(-3px)}22%,100%{border-color:var(--line);box-shadow:none;transform:none}}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#EF3A5D;transform-origin:left;animation:fill 10s linear infinite}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.flow-end{color:var(--muted);font-size:.95rem;margin:.5rem 0 0}.flow-end b{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.flow ol.steps li,.bar i{animation:none}}
-.dot{color:#EF3A5D;font-size:1.9em;line-height:0;font-weight:900;margin:0 .02em}
-.row{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:.75rem 2.5rem;padding:1.75rem 0;border-top:1px solid var(--line)}
-.row>h3{font-size:1.05rem;line-height:1.3}.row .body>*:first-child{margin-top:0}.row .body>*:last-child{margin-bottom:0}
-.num{display:block;color:#EF3A5D;font-family:Georgia,serif;font-size:1.6rem;line-height:1;margin-bottom:.35rem}
-h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem 1.5rem;margin:0 0 1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
-.toc a{display:flex;gap:.6rem;align-items:baseline;color:var(--ink);text-decoration:none}.toc a:hover{color:var(--accent)}.toc span{color:#EF3A5D;font-weight:700}
-@media(max-width:720px){.row{grid-template-columns:1fr;padding:1.25rem 0}.num{display:inline;margin-right:.5rem;font-size:1.3rem}}
 </style>
 </head>
+
 <body>
+
 <nav>
-<div class="wrap">
-<strong>
-  <img
-  src="assets/logo.png"
-  class="logo"
-  alt="EPU Index PL logo"
-  />
-<span>EPU Index<span class="dot">.</span>PL</span></strong>
-<a href="#overview">Overview</a><a href="#methodology">Methodology</a><a href="#data">Data</a><a href="#citation">Citation</a>
-</div>
+  <div class="wrap">
+    <strong>
+      <img
+        src="assets/logo.png"
+        class="logo"
+        alt="EPU Index PL logo"
+      />
+      <span>EPU Index<span class="dot">.</span>PL</span>
+    </strong>
+
+    <a href="#overview">Overview</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#data">Data</a>
+    <a href="#citation">Citation</a>
+  </div>
 </nav>
 
 <header class="hero top">
-<div class="wrap">
-<div class="titlerow">
-  <!-- <img
-    src="assets/logo.png"
-    class="logo lg"
-    alt="EPU Index PL logo"
-  /> -->
-<h1>Economic Policy Uncertainty Index for Poland: Data, Construction, and Validation</h1></div>
-<p class="lead">A newspaper-based measure of economic policy uncertainty in Poland, covering January 2000 to June 2026. A continuous monthly index tracking uncertainty about the direction of economic policy in Poland—constructed from newspaper coverage and designed for empirical research.</p>
-<p class="authors">
-  <strong>Alina M. Landowska<sup>a</sup> &middot; Robert A. Kłopotek<sup>b</sup> &middot; He Zhang<sup>c</sup></strong><br>
-  <small>
-    <sup>a</sup> Kozminski University, Warsaw<br>
-    <sup>b</sup> Cardinal Stefan Wyszyński University in Warsaw<br>
-    <sup>c</sup> University of Luxembourg
-  </small>
-</p>
-<ul class="links">
-<li><a href="https://arxiv.org/pdf/2611.05640">↗ Paper PDF</a></li>
-<li><a href="https://arxiv.org/abs/2611.05640">↗ arXiv</a></li>
-<li><a href="https://epu-index.pl/">↗ Project website</a></li>
-<li><a href="https://doi.org/10.17605/OSF.IO/EP759">↗ OSF repository</a></li>
-</ul>
-</div>
+  <div class="wrap">
+
+    <div class="titlerow">
+      <h1>Economic Policy Uncertainty Index for Poland: Data, Construction, and Validation</h1>
+    </div>
+
+    <p class="lead">
+      A newspaper-based measure of economic policy uncertainty in Poland,
+      covering January 2000 to June 2026. A continuous monthly index
+      tracking uncertainty about the direction of economic policy in
+      Poland—constructed from newspaper coverage and designed for
+      empirical research.
+    </p>
+
+    <p class="authors">
+      <strong>
+        Alina M. Landowska<sup>a</sup> ·
+        Robert A. Kłopotek<sup>b</sup> ·
+        He Zhang<sup>c</sup>
+      </strong>
+      <br>
+      <small>
+        <sup>a</sup> Kozminski University, Warsaw<br>
+        <sup>b</sup> Cardinal Stefan Wyszyński University in Warsaw<br>
+        <sup>c</sup> University of Luxembourg
+      </small>
+    </p>
+
+    <ul class="links">
+      <li><a href="https://arxiv.org/pdf/2611.05640">↗ Paper PDF</a></li>
+      <li><a href="https://arxiv.org/abs/2611.05640">↗ arXiv</a></li>
+      <li><a href="https://epu-index.pl/">↗ Project website</a></li>
+      <li><a href="https://doi.org/10.17605/OSF.IO/EP759">↗ OSF repository</a></li>
+    </ul>
+
+  </div>
 </header>
 
 <main>
+
+<!-- ---------- Overview ---------- -->
+
 <section id="overview">
-<div class="wrap">
-<p class="kicker">Overview</p>
-<h2 class="ov">One number for Polish policy uncertainty.</h2>
-<p class="lead">EPU Index PL transforms 26 years of Polish newspaper coverage into a daily-constructed, monthly-published series for charting, comparison, and modelling. It detects policy uncertainty, identifies its level relative to a historical baseline, and reports a documented error rate.</p>
-<dl class="stats" style="margin-top:2.5rem">
-<div><dt>Historical coverage</dt><dd>26 years</dd><dd style="font-size:.95rem;font-weight:400">Jan 2000 – Jun 2026</dd></div>
-<div><dt>Daily readings</dt><dd>9,123</dd><dd style="font-size:.95rem;font-weight:400">since January 2000</dd></div>
-<div><dt>Polish newspaper sources</dt><dd>6</dd></div>
-<div><dt>Baseline average</dt><dd>100</dd><dd style="font-size:.95rem;font-weight:400">2000–2024</dd></div>
-</dl>
-<h3 class="sub">From newspaper coverage to a measurable signal.</h3>
-<p>The index is designed to make policy-related uncertainty in Poland measurable over time, interpretable against a fixed historical reference, and usable in empirical research.</p>
-<div class="grid">
-<div class="box"><h3>Detects</h3><p>Identifies newspaper articles that jointly refer to the economy, policy, and uncertainty using a documented keyword dictionary.</p></div>
-<div class="box"><h3>Conditions</h3><p>Places current readings against a fixed historical baseline, so periods of elevated or subdued uncertainty can be interpreted consistently.</p></div>
-<div class="box"><h3>Quantifies</h3><p>Provides a reproducible time series with documented construction choices, validation checks, and an estimated classification error rate.</p></div>
-</div>
-</div>
+  <div class="wrap">
+
+    <p class="kicker">Overview</p>
+
+    <h2 class="ov">One number for Polish policy uncertainty.</h2>
+
+    <p class="lead">
+      EPU Index PL transforms 26 years of Polish newspaper coverage into
+      a daily-constructed, monthly-published series for charting,
+      comparison, and modelling. It detects policy uncertainty,
+      identifies its level relative to a historical baseline, and
+      reports a documented error rate.
+    </p>
+
+    <dl class="stats" style="margin-top:2.5rem">
+      <div>
+        <dt>Historical coverage</dt>
+        <dd>26 years</dd>
+        <dd style="font-size:.95rem;font-weight:400">Jan 2000 – Jun 2026</dd>
+      </div>
+
+      <div>
+        <dt>Daily readings</dt>
+        <dd>9,123</dd>
+        <dd style="font-size:.95rem;font-weight:400">since January 2000</dd>
+      </div>
+
+      <div>
+        <dt>Polish newspaper sources</dt>
+        <dd>6</dd>
+      </div>
+
+      <div>
+        <dt>Baseline average</dt>
+        <dd>100</dd>
+        <dd style="font-size:.95rem;font-weight:400">2000–2024</dd>
+      </div>
+    </dl>
+
+    <h3 class="sub">From newspaper coverage to a measurable signal.</h3>
+
+    <p>
+      The index is designed to make policy-related uncertainty in Poland
+      measurable over time, interpretable against a fixed historical
+      reference, and usable in empirical research.
+    </p>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Detects</h3>
+        <p>
+          Identifies newspaper articles that jointly refer to the
+          economy, policy, and uncertainty using a documented keyword
+          dictionary.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Conditions</h3>
+        <p>
+          Places current readings against a fixed historical baseline,
+          so periods of elevated or subdued uncertainty can be
+          interpreted consistently.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Quantifies</h3>
+        <p>
+          Provides a reproducible time series with documented
+          construction choices, validation checks, and an estimated
+          classification error rate.
+        </p>
+      </div>
+    </div>
+
+  </div>
 </section>
 
-<!-- <section id="methodology">
-<div class="wrap">
-<p class="kicker">Methodology</p>
-<h2>How the index is constructed.</h2>
-<p class="intro">A transparent pipeline connects article selection, newspaper coverage, time-series construction, historical splicing, and validation.</p>
-
-<h3 class="sub">Article identification: the E ∧ P ∧ U dictionary</h3>
-<p><strong>Economy ∧ Policy ∧ Uncertainty.</strong> The keyword approach identifies articles containing terms from all three conceptual groups. The dictionary has evolved through documented versions, with v5.1 representing the current version described in the methodology.</p>
-<ul><li>Dictionary development is versioned (v1–v5.1), supporting traceability of the article-selection rule.</li></ul>
-
-<h3 class="sub">Newspaper panel</h3>
-<p>The index draws on a panel of six Polish newspaper titles, with title-level founding dates, coverage periods, and available publication days documented in the methodology.</p>
-<ul>
-<li>Six newspaper sources</li>
-<li>Constant-composition panel from 2014 onward</li>
-<li>Gazeta Podatkowa excluded from the panel</li>
-</ul>
-
-<h3 class="sub">Index construction</h3>
-<p>The article counts are converted into a comparable aggregate series through five core operations:</p>
-<div class="flow" aria-label="Animated overview of the five construction steps"><ol class="steps">
-<li>Count qualifying articles</li>
-<li>Scale for newspaper volume</li>
-<li>Standardise to fixed baseline</li>
-<li>Average available titles</li>
-<li>Normalise to mean 100</li>
-</ol>
-<div class="bar" aria-hidden="true"><i></i></div>
-<p class="flow-end">Each step feeds the next, ending at <b>mean = 100</b>.</p></div>
-<p>Standardisation uses the fixed 2000–2024 reference period (300 months), rather than a moving baseline.</p>
-
-<h3 class="sub">Historical continuity</h3>
-<p>Backward chain-splicing is used to connect the historical series across changes in newspaper availability and panel composition.</p>
-<ul>
-<li>Correlation checks across overlapping periods</li>
-<li>Comparison of multiplicative and additive splicing</li>
-<li>Robustness assessment of jumps around the Global Financial Crisis</li>
-</ul>
-
-<h3 class="sub">Validation and robustness</h3>
-<p>Validation combines several complementary checks rather than relying on one measure alone.</p>
-<ul>
-<li>Human audit of 600 articles</li>
-<li>Reactions to known policy-uncertainty events</li>
-<li>Editorial-slant checks</li>
-<li>External benchmark comparison with US and global indices</li>
-</ul>
-<h3 class="sub">Human audit results</h3>
-<div class="grid">
-<div class="box"><div class="big">600</div><p>Articles in the human audit</p></div>
-<div class="box"><div class="big">70.2%</div><p><strong>Audit precision</strong></p><p>Precision reported in the human validation audit.</p></div>
-<div class="box"><div class="big">29.6%</div><p><strong>Documented error rate</strong></p><p>Estimated error rate from the same audit.</p></div>
-<div class="box"><div class="big">0.74</div><p>Cohen’s kappa (κ)</p></div>
-</div>
-
-<h3 class="sub">Interpretation and limitations</h3>
-<p class="note">The index measures policy uncertainty as reflected in the selected newspaper coverage and operationalised through the documented dictionary and construction procedure. It should therefore be interpreted as a media-based indicator, with its source panel, keyword definition, historical splicing, and validation results considered when using it in empirical analysis.</p>
-</div>
-</section> -->
+<!-- ---------- Methodology ---------- -->
 
 <section id="methodology">
-<div class="wrap">
-<p class="kicker">Methodology</p>
-<h2>How the index is constructed.</h2>
-<p class="intro">A transparent pipeline connects article selection, newspaper coverage, time-series construction, historical splicing, and validation.</p>
+  <div class="wrap">
 
-<article class="row" id="m-dictionary">
-<h3><span class="num">1</span>Article identification: the E ∧ P ∧ U dictionary</h3>
-<div class="body">
-<p><strong>Economy ∧ Policy ∧ Uncertainty.</strong> The keyword approach identifies articles containing terms from all three conceptual groups. The dictionary has evolved through documented versions, with v5.1 representing the current version described in the methodology.</p>
-<ul><li>Dictionary development is versioned (v1–v5.1), supporting traceability of the article-selection rule.</li></ul>
-</div>
-</article>
+    <p class="kicker">Methodology</p>
 
-<article class="row" id="m-panel">
-<h3><span class="num">2</span>Newspaper panel</h3>
-<div class="body">
-<p>The index draws on a panel of six Polish newspaper titles, with title-level founding dates, coverage periods, and available publication days documented in the methodology.</p>
-<ul>
-<li>Six newspaper sources</li>
-<li>Constant-composition panel from 2014 onward</li>
-<li>Gazeta Podatkowa excluded from the panel</li>
-</ul>
-</div>
-</article>
+    <h2>How the index is constructed.</h2>
 
-<article class="row" id="m-construction">
-<h3><span class="num">3</span>Index construction</h3>
-<div class="body">
-<p>The article counts are converted into a comparable aggregate series through five core operations:</p>
-<div class="flow" aria-label="Animated overview of the five construction steps"><ol class="steps">
-<li>Count qualifying articles</li>
-<li>Scale for newspaper volume</li>
-<li>Standardise to fixed baseline</li>
-<li>Average available titles</li>
-<li>Normalise to mean 100</li>
-</ol>
-<div class="bar" aria-hidden="true"><i></i></div>
-<p class="flow-end">Each step feeds the next, ending at <b>mean = 100</b>.</p></div>
-<p>Standardisation uses the fixed 2000–2024 reference period (300 months), rather than a moving baseline.</p>
-</div>
-</article>
+    <p class="intro">
+      A transparent pipeline connects article selection, newspaper
+      coverage, time-series construction, historical splicing, and
+      validation.
+    </p>
 
-<article class="row" id="m-continuity">
-<h3><span class="num">4</span>Historical continuity</h3>
-<div class="body">
-<p>Backward chain-splicing is used to connect the historical series across changes in newspaper availability and panel composition.</p>
-<ul>
-<li>Correlation checks across overlapping periods</li>
-<li>Comparison of multiplicative and additive splicing</li>
-<li>Robustness assessment of jumps around the Global Financial Crisis</li>
-</ul>
-</div>
-</article>
+    <article class="row" id="m-dictionary">
+      <h3><span class="num">1</span>Article identification: the E ∧ P ∧ U dictionary</h3>
 
-<article class="row" id="m-validation">
-<h3><span class="num">5</span>Validation and robustness</h3>
-<div class="body">
-<p>Validation combines several complementary checks rather than relying on one measure alone.</p>
-<ul>
-<li>Human audit of 600 articles</li>
-<li>Reactions to known policy-uncertainty events</li>
-<li>Editorial-slant checks</li>
-<li>External benchmark comparison with US and global indices</li>
-</ul>
-<h4 class="mini">Human audit results</h4>
-<div class="grid">
-<div class="box"><div class="big">600</div><p>Articles in the human audit</p></div>
-<div class="box"><div class="big">70.2%</div><p><strong>Audit precision</strong></p><p>Precision reported in the human validation audit.</p></div>
-<div class="box"><div class="big">29.6%</div><p><strong>Documented error rate</strong></p><p>Estimated error rate from the same audit.</p></div>
-<div class="box"><div class="big">0.74</div><p>Cohen’s kappa (κ)</p></div>
-</div>
-</div>
-</article>
+      <div class="body">
+        <p>
+          <strong>Economy ∧ Policy ∧ Uncertainty.</strong>
+          The keyword approach identifies articles containing terms
+          from all three conceptual groups. The dictionary has evolved
+          through documented versions, with v5.1 representing the
+          current version described in the methodology.
+        </p>
 
-<article class="row" id="m-limits">
-<h3><span class="num">6</span>Interpretation and limitations</h3>
-<div class="body">
-<p class="note" style="margin:0">The index measures policy uncertainty as reflected in the selected newspaper coverage and operationalised through the documented dictionary and construction procedure. It should therefore be interpreted as a media-based indicator, with its source panel, keyword definition, historical splicing, and validation results considered when using it in empirical analysis.</p>
-</div>
-</article>
-</div>
+        <ul>
+          <li>Dictionary development is versioned (v1–v5.1), supporting traceability of the article-selection rule.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row" id="m-panel">
+      <h3><span class="num">2</span>Newspaper panel</h3>
+
+      <div class="body">
+        <p>
+          The index draws on a panel of six Polish newspaper titles,
+          with title-level founding dates, coverage periods, and
+          available publication days documented in the methodology.
+        </p>
+
+        <ul>
+          <li>Six newspaper sources</li>
+          <li>Constant-composition panel from 2014 onward</li>
+          <li>Gazeta Podatkowa excluded from the panel</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row" id="m-construction">
+      <h3><span class="num">3</span>Index construction</h3>
+
+      <div class="body">
+        <p>
+          The article counts are converted into a comparable aggregate
+          series through five core operations:
+        </p>
+
+        <div class="flow" aria-label="Animated overview of the five construction steps">
+          <ol class="steps">
+            <li>Count qualifying articles</li>
+            <li>Scale for newspaper volume</li>
+            <li>Standardise to fixed baseline</li>
+            <li>Average available titles</li>
+            <li>Normalise to mean 100</li>
+          </ol>
+
+          <div class="bar" aria-hidden="true">
+            <i></i>
+          </div>
+
+          <p class="flow-end">
+            Each step feeds the next, ending at <b>mean = 100</b>.
+          </p>
+        </div>
+
+        <p>
+          Standardisation uses the fixed 2000–2024 reference period
+          (300 months), rather than a moving baseline.
+        </p>
+      </div>
+    </article>
+
+    <article class="row" id="m-continuity">
+      <h3><span class="num">4</span>Historical continuity</h3>
+
+      <div class="body">
+        <p>
+          Backward chain-splicing is used to connect the historical
+          series across changes in newspaper availability and panel
+          composition.
+        </p>
+
+        <ul>
+          <li>Correlation checks across overlapping periods</li>
+          <li>Comparison of multiplicative and additive splicing</li>
+          <li>Robustness assessment of jumps around the Global Financial Crisis</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row" id="m-validation">
+      <h3><span class="num">5</span>Validation and robustness</h3>
+
+      <div class="body">
+        <p>
+          Validation combines several complementary checks rather
+          than relying on one measure alone.
+        </p>
+
+        <ul>
+          <li>Human audit of 600 articles</li>
+          <li>Reactions to known policy-uncertainty events</li>
+          <li>Editorial-slant checks</li>
+          <li>External benchmark comparison with US and global indices</li>
+        </ul>
+
+        <h4 class="mini">Human audit results</h4>
+
+        <div class="grid">
+          <div class="box">
+            <div class="big">600</div>
+            <p>Articles in the human audit</p>
+          </div>
+
+          <div class="box">
+            <div class="big">70.2%</div>
+            <p><strong>Audit precision</strong></p>
+            <p>Precision reported in the human validation audit.</p>
+          </div>
+
+          <div class="box">
+            <div class="big">29.6%</div>
+            <p><strong>Documented error rate</strong></p>
+            <p>Estimated error rate from the same audit.</p>
+          </div>
+
+          <div class="box">
+            <div class="big">0.74</div>
+            <p>Cohen’s kappa (κ)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="row" id="m-limits">
+      <h3><span class="num">6</span>Interpretation and limitations</h3>
+
+      <div class="body">
+        <p class="note" style="margin:0">
+          The index measures policy uncertainty as reflected in the
+          selected newspaper coverage and operationalised through the
+          documented dictionary and construction procedure. It should
+          therefore be interpreted as a media-based indicator, with
+          its source panel, keyword definition, historical splicing,
+          and validation results considered when using it in empirical
+          analysis.
+        </p>
+      </div>
+    </article>
+
+  </div>
 </section>
+
+<!-- ---------- Data ---------- -->
 
 <section id="data">
-<div class="wrap">
-<p class="kicker">Data</p>
-<h2>Twenty-six years, on one chart.</h2>
-<p class="intro">Explore the published monthly EPU Index PL series from January 2000 to date. The index uses a fixed 2000–2024 baseline, normalised to an average of 100. Daily index readings and a machine-readable feed are available on request.</p>
+  <div class="wrap">
 
-<div class="chart"><iframe
-    src="https://epu-index.pl/embed/chart?start_date=2000-01-01"
-    loading="lazy" title="EPU Index PL monthly chart"
-    allowfullscreen
-    allow="fullscreen"
-    scrolling="no"
-    style="display:block; width:100%; height:450px; border:0;"
-    >
-    </iframe></div>
+    <p class="kicker">Data</p>
 
-<p class="note">The embedded chart currently opens from July 2022. The published monthly series covers January 2000 to June 2026. The full historical range and accompanying revision notes are described in the project documentation.</p>
-<h3 class="sub">Data at a glance: a consistent reference for research</h3>
-<p>Monthly observations are published for charting, comparison, and modelling.</p>
-<div class="grid">
-<div class="box"><div class="big" style="font-size:1.6rem">Jan 2000 – Jun 2026</div><p>Published series coverage</p></div>
-<div class="box"><div class="big">100</div><p>Baseline mean · 2000–2024</p></div>
-<div class="box"><div class="big">1</div><p>Baseline standard deviation</p></div>
-<div class="box"><div class="big" style="font-size:1.6rem">CC BY 4.0</div><p>Monthly data licence</p></div>
-</div>
-</div>
+    <h2>Twenty-six years, on one chart.</h2>
+
+    <p class="intro">
+      Explore the published monthly EPU Index PL series from January
+      2000 to date. The index uses a fixed 2000–2024 baseline,
+      normalised to an average of 100. Daily index readings and a
+      machine-readable feed are available on request.
+    </p>
+
+    <div class="chart">
+      <iframe
+        src="https://epu-index.pl/embed/chart?start_date=2000-01-01"
+        loading="lazy"
+        title="EPU Index PL monthly chart"
+        allowfullscreen
+        allow="fullscreen"
+        style="display:block;width:100%;height:560px;border:0;"
+      ></iframe>
+    </div>
+
+    <p class="note">
+      The embedded chart currently opens from July 2022. The published
+      monthly series covers January 2000 to June 2026. The full
+      historical range and accompanying revision notes are described
+      in the project documentation.
+    </p>
+
+    <h3 class="sub">Data at a glance: a consistent reference for research</h3>
+
+    <p>
+      Monthly observations are published for charting, comparison,
+      and modelling.
+    </p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="big" style="font-size:1.6rem">Jan 2000 – Jun 2026</div>
+        <p>Published series coverage</p>
+      </div>
+
+      <div class="box">
+        <div class="big">100</div>
+        <p>Baseline mean · 2000–2024</p>
+      </div>
+
+      <div class="box">
+        <div class="big">1</div>
+        <p>Baseline standard deviation</p>
+      </div>
+
+      <div class="box">
+        <div class="big" style="font-size:1.6rem">CC BY 4.0</div>
+        <p>Monthly data licence</p>
+      </div>
+    </div>
+
+  </div>
 </section>
 
+<!-- ---------- Citation ---------- -->
+
 <section id="citation">
-<div class="wrap">
-<p class="kicker">Citation</p>
-<h2>Cite this work.</h2>
-<p class="intro">If you use the EPU Index PL in your research, please cite the accompanying paper.</p>
-<h3 class="sub" style="margin-top:0">Formatted reference · APA style</h3>
-<div class="ref">Landowska, A. M., Kłopotek, R., &amp; Zhang, H. (2026). Economic Policy Uncertainty Index for Poland: Data, Construction, and Validation. arXiv preprint arXiv:2611.05640. <a href="https://doi.org/10.48550/arXiv.2611.05640">https://doi.org/10.48550/arXiv.2611.05640</a></div>
-<h3 class="sub">BibTeX · LaTeX</h3>
-<div class="scroll"><pre>@misc{landowska2026epupoland,
+  <div class="wrap">
+
+    <p class="kicker">Citation</p>
+
+    <h2>Cite this work.</h2>
+
+    <p class="intro">
+      If you use the EPU Index PL in your research, please cite the
+      accompanying paper.
+    </p>
+
+    <h3 class="sub" style="margin-top:0">
+      Formatted reference · APA style
+    </h3>
+
+    <div class="ref">
+      Landowska, A. M., Kłopotek, R., &amp; Zhang, H. (2026).
+      Economic Policy Uncertainty Index for Poland: Data,
+      Construction, and Validation. arXiv preprint arXiv:2611.05640.
+      <a href="https://doi.org/10.48550/arXiv.2611.05640">
+        https://doi.org/10.48550/arXiv.2611.05640
+      </a>
+    </div>
+
+    <h3 class="sub">BibTeX · LaTeX</h3>
+
+    <div class="scroll">
+      <pre>@misc{landowska2026epupoland,
   title={Economic Policy Uncertainty Index for Poland:
     Data, Construction, and Validation},
   author={Landowska, Alina M. and Kłopotek, Robert A.
@@ -355,22 +1044,41 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
   year={2026},
   eprint={2611.05640},
   archivePrefix={arXiv}
-}</pre></div>
-</div>
+}</pre>
+    </div>
+
+  </div>
 </section>
+
 </main>
 
+<!-- ---------- Footer ---------- -->
+
 <footer>
-<div class="wrap">
-<div class="foot-brand">
-  <img
-  src="assets/logo.png"
-  class="logo"
-  alt="EPU Index PL logo"
-  />
-<div><strong>EPU Index<span class="dot">.</span>PL</strong><br>Economic Policy Uncertainty Index for Poland<br>Data · Construction · Validation</div></div>
-<a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a>
-</div>
+  <div class="wrap">
+
+    <div class="foot-brand">
+      <img
+        src="assets/logo.png"
+        class="logo"
+        alt="EPU Index PL logo"
+      />
+
+      <div>
+        <strong>EPU Index<span class="dot">.</span>PL</strong>
+        <br>
+        Economic Policy Uncertainty Index for Poland
+        <br>
+        Data · Construction · Validation
+      </div>
+    </div>
+
+    <a href="#top" onclick="window.scrollTo(0,0);return false">
+      Back to top ↑
+    </a>
+
+  </div>
 </footer>
+
 </body>
 </html>
