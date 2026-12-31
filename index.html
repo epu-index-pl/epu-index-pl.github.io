@@ -139,11 +139,31 @@ h2.ov{margin-bottom:1rem}
   margin-bottom:1.25rem;
 }
 
+/* Chart tools: fullscreen button, kept outside the scaled iframe */
+.chart-tools{
+  display:flex;
+  justify-content:flex-end;
+  margin:1.5rem 0 .5rem;
+}
+.fs-btn{
+  font:inherit;
+  font-size:1rem;
+  font-weight:600;
+  min-height:44px;
+  padding:.6rem 1.1rem;
+  border:1px solid var(--ink);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+}
+.fs-btn:hover{background:var(--ink);color:#fff}
+
 /* Chart: scaled iframe, see script at end of body */
 .chart{
   position:relative;
   width:100%;
-  margin:1.5rem 0;
+  margin:0 0 1.5rem;
   overflow:hidden;
 }
 .chart iframe{
@@ -155,6 +175,15 @@ h2.ov{margin-bottom:1rem}
   border:0;
   display:block;
   transform-origin:0 0;
+}
+/* Fullscreen: the iframe fills the screen at its real size, not scaled */
+.chart iframe:fullscreen,
+.chart iframe:-webkit-full-screen{
+  width:100vw !important;
+  height:100vh !important;
+  transform:none !important;
+  max-width:none;
+  background:#fff;
 }
 
 .btns{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -589,12 +618,18 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
       <h2>Twenty-six years, on one chart.</h2>
       <p class="intro">Explore the published monthly EPU Index PL series from January 2000 to date. The index uses a fixed 2000–2024 baseline, normalised to an average of 100. Daily index readings and a machine-readable feed are available on request.</p>
 
+      <div class="chart-tools">
+        <button type="button" class="fs-btn" id="epuFullscreen">⤢ Full screen</button>
+      </div>
+
       <div class="chart" id="epuChart">
         <iframe
+          id="epuFrame"
           src="https://epu-index.pl/embed/chart?start_date=2000-01-01"
           loading="lazy"
           title="EPU Index PL monthly chart"
           scrolling="no"
+          allow="fullscreen"
           allowfullscreen>
         </iframe>
       </div>
@@ -652,12 +687,22 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
 
 <script>
 (function () {
-  var wrap = document.getElementById('epuChart');
-  var frame = wrap.querySelector('iframe');
+  var EMBED_URL = 'https://epu-index.pl/embed/chart?start_date=2000-01-01';
   var BASE_W = 1000; // desktop width the embed is laid out for
   var BASE_H = 600;  // desktop height of the embed
 
+  var wrap = document.getElementById('epuChart');
+  var frame = document.getElementById('epuFrame');
+  var btn = document.getElementById('epuFullscreen');
+
+  function isFullscreen() {
+    return document.fullscreenElement === frame ||
+           document.webkitFullscreenElement === frame;
+  }
+
+  // Scale the embed to fit the page. Skipped while in fullscreen.
   function fit() {
+    if (isFullscreen()) return;
     var w = wrap.clientWidth;
     if (w >= BASE_W) {
       frame.style.width = '100%';
@@ -670,6 +715,42 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
       wrap.style.height = (BASE_H * s) + 'px';
     }
   }
+
+  // In fullscreen, remove the scale so the chart fills the screen.
+  function onFullscreenChange() {
+    if (isFullscreen()) {
+      frame.style.width = '100%';
+      frame.style.height = '100%';
+      frame.style.transform = 'none';
+    } else {
+      frame.style.height = '';
+      fit();
+    }
+  }
+
+  function openInNewTab() {
+    window.open(EMBED_URL, '_blank', 'noopener');
+  }
+
+  btn.addEventListener('click', function () {
+    var request = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (!request) {
+      // iPhone Safari and other browsers without iframe fullscreen
+      openInNewTab();
+      return;
+    }
+    try {
+      var p = request.call(frame);
+      if (p && p.catch) {
+        p.catch(openInNewTab);
+      }
+    } catch (e) {
+      openInNewTab();
+    }
+  });
+
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
   fit();
   window.addEventListener('resize', fit);
