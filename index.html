@@ -139,28 +139,22 @@ h2.ov{margin-bottom:1rem}
   margin-bottom:1.25rem;
 }
 
-/* Chart wrapper: forces full width even when a parent is a flex or grid item */
+/* Chart: scaled iframe, see script at end of body */
 .chart{
   position:relative;
-  display:block;
   width:100%;
-  min-width:0;
-  max-width:100%;
   margin:1.5rem 0;
+  overflow:hidden;
 }
 .chart iframe{
-  display:block;
+  position:absolute;
+  top:0;
+  left:0;
   width:100%;
-  min-width:100%;
-  max-width:100%;
   height:600px;
   border:0;
-}
-@media (max-width:768px){
-  .chart iframe{height:500px}
-}
-@media (max-width:480px){
-  .chart iframe{height:420px}
+  display:block;
+  transform-origin:0 0;
 }
 
 .btns{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -595,28 +589,18 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
       <h2>Twenty-six years, on one chart.</h2>
       <p class="intro">Explore the published monthly EPU Index PL series from January 2000 to date. The index uses a fixed 2000–2024 baseline, normalised to an average of 100. Daily index readings and a machine-readable feed are available on request.</p>
 
-      <div class="chart">
+      <div class="chart" id="epuChart">
         <iframe
           src="https://epu-index.pl/embed/chart?start_date=2000-01-01"
           loading="lazy"
           title="EPU Index PL monthly chart"
-          allowfullscreen
-          scrolling="no">
-        </iframe>
-      </div>
-
-      <div class="chart">
-        <iframe
-          src="https://epu-index.pl/embed/chart?start_date=2000-01-01"
-          loading="lazy"
-          title="EPU Index PL monthly chart"
-          scrolling="auto"
+          scrolling="no"
           allowfullscreen>
         </iframe>
-        <p class="note">
-          If the chart does not display, <a href="https://epu-index.pl/">open it on epu-index.pl</a>.
-        </p>
       </div>
+      <p class="note">
+        If the chart does not display, <a href="https://epu-index.pl/">open it on epu-index.pl</a>.
+      </p>
 
       <p class="note">The embedded chart currently opens from July 2022. The published monthly series covers January 2000 to June 2026. The full historical range and accompanying revision notes are described in the project documentation.</p>
 
@@ -665,5 +649,32 @@ h4.mini{font-size:1rem;margin:1.5rem 0 .75rem}
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<script>
+(function () {
+  var wrap = document.getElementById('epuChart');
+  var frame = wrap.querySelector('iframe');
+  var BASE_W = 1000; // desktop width the embed is laid out for
+  var BASE_H = 600;  // desktop height of the embed
+
+  function fit() {
+    var w = wrap.clientWidth;
+    if (w >= BASE_W) {
+      frame.style.width = '100%';
+      frame.style.transform = 'none';
+      wrap.style.height = BASE_H + 'px';
+    } else {
+      var s = w / BASE_W;
+      frame.style.width = BASE_W + 'px';
+      frame.style.transform = 'scale(' + s + ')';
+      wrap.style.height = (BASE_H * s) + 'px';
+    }
+  }
+
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>
